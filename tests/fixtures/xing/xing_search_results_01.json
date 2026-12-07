@@ -1,0 +1,25 @@
+{
+ "fixture_id": "xing_search_results_01",
+ "platform": "xing",
+ "template": "search_results",
+ "sender": "jobs@mail.xing.com",
+ "subject": "2 new job ads for your search alert: Werkstudent in Berlin",
+ "date": "2026-01-15",
+ "source": "invented sample data (tools/make_sample_fixtures.py)",
+ "email_id": "fixture-xing_search_results_01",
+ "text": "View message in browser: https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgA\n\n\nXING\n\n~~~~~~~~~~~~~~~~~~~~\n\nHi Max,\nHere are new jobs for your search alert\n\n~~~~~~~~~~~~~~~~~~~~\n\n----------------------------------------\n\nSachbearbeiter:in Auftragsmanagement (w/m/d)\n=> https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgK\n\nMuster Logistik GmbH\nBerlin\n\nPart-time\n\n----------------------------------------\n\n----------------------------------------\n\nWerkstudent IT-Service (m/w/d)\n=> https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgL\n\nBeispiel Energie GmbH\nPotsdam\n\nPart-time\n\n----------------------------------------\n\nShow all search results: https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgZ\n",
+ "html": "<html lang=\"de\"><head><meta charset=\"utf-8\"></head><body><div class=\"alert\">View message in browser: https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgA<br>\n<br>\n<br>\nXING<br>\n<br>\n~~~~~~~~~~~~~~~~~~~~<br>\n<br>\nHi Max,<br>\nHere are new jobs for your search alert<br>\n<br>\n~~~~~~~~~~~~~~~~~~~~<br>\n<br>\n----------------------------------------<br>\n<br>\nSachbearbeiter:in Auftragsmanagement (w/m/d)<br>\n=&gt; https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgK<br>\n<br>\nMuster Logistik GmbH<br>\nBerlin<br>\n<br>\nPart-time<br>\n<br>\n----------------------------------------<br>\n<br>\n----------------------------------------<br>\n<br>\nWerkstudent IT-Service (m/w/d)<br>\n=&gt; https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgL<br>\n<br>\nBeispiel Energie GmbH<br>\nPotsdam<br>\n<br>\nPart-time<br>\n<br>\n----------------------------------------<br>\n<br>\nShow all search results: https://www.xing.com/m/SYNTHXM0xxx-xxxxxxxxgZ<br>\n</div></body></html>",
+ "public_job_ids": {},
+ "observed_llm_jobs": [
+  {
+   "title": "Sachbearbeiter:in Auftragsmanagement (w/m/d)",
+   "company": "Muster Logistik GmbH",
+   "location": "Berlin"
+  },
+  {
+   "title": "Werkstudent IT-Service (m/w/d)",
+   "company": "Beispiel Energie GmbH",
+   "location": "Potsdam"
+  }
+ ]
+}

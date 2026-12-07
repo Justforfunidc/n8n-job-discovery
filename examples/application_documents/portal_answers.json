@@ -1,0 +1,14 @@
+{
+  "_note": "EXAMPLE answers for application portals. Keys starting with '_' are ignored. null = ask the user.",
+  "salutation": null,
+  "degree_type": "Bachelor (in progress)",
+  "university": "Example University of Applied Sciences",
+  "field_of_study": "Computer Science",
+  "semester": 3,
+  "expected_graduation": 2028,
+  "grade_average": null,
+  "work_permit": null,
+  "german_level": "C1",
+  "english_level": "B2",
+  "talent_pool": null
+}

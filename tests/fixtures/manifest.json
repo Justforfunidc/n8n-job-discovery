@@ -1,0 +1,44 @@
+[
+ {
+  "fixture_id": "linkedin_job_alert_01",
+  "platform": "linkedin",
+  "template": "job_alert",
+  "public_job_ids": 3
+ },
+ {
+  "fixture_id": "linkedin_job_alert_02",
+  "platform": "linkedin",
+  "template": "job_alert",
+  "public_job_ids": 2
+ },
+ {
+  "fixture_id": "indeed_match_01",
+  "platform": "indeed",
+  "template": "match",
+  "public_job_ids": 0
+ },
+ {
+  "fixture_id": "indeed_jobalert_01",
+  "platform": "indeed",
+  "template": "jobalert",
+  "public_job_ids": 2
+ },
+ {
+  "fixture_id": "xing_search_results_01",
+  "platform": "xing",
+  "template": "search_results",
+  "public_job_ids": 0
+ },
+ {
+  "fixture_id": "stepstone_recommendation_01",
+  "platform": "stepstone",
+  "template": "recommendation",
+  "public_job_ids": 0
+ },
+ {
+  "fixture_id": "stepstone_matches_list_01",
+  "platform": "stepstone",
+  "template": "matches_list",
+  "public_job_ids": 0
+ }
+]

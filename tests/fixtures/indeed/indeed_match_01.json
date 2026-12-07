@@ -1,0 +1,20 @@
+{
+ "fixture_id": "indeed_match_01",
+ "platform": "indeed",
+ "template": "match",
+ "sender": "donotreply@match.indeed.com",
+ "subject": "Bürokraft Auftragsbearbeitung (m/w/d) bei Beispiel Handel GmbH",
+ "date": "2026-01-15",
+ "source": "invented sample data (tools/make_sample_fixtures.py)",
+ "email_id": "fixture-indeed_match_01",
+ "text": "Guten Tag,\n\nIhr Profil könnte zu dieser Stelle passen. Sehen Sie sich die Stelle an, wenn Sie interessiert sind.\n\nBürokraft Auftragsbearbeitung (m/w/d)\nBeispiel Handel GmbH\nBerlin\nAnstellungsart: Teilzeit\nArbeitsort: Büro\n\nJob anzeigen: https://de.indeed.com/pagead/clk/dl?from=SYNTHQ_xxxxxxxxxx&mo=r&ad=SYNTHQxxxxxxxxxxxx&xkcb=SYNTHQxxxxxxxxxxxx&camk=SYNTHQxxxxxxxx%3D%3D\n\nMöchten Sie mehr Job-Vorschläge wie diesen erhalten?\nNein: https://cts.indeed.com/SYNTH/SYNTHPxxxxxxxxxxxxxxxx\n",
+ "html": "<html lang=\"de\"><head><meta charset=\"utf-8\"></head><body><div class=\"alert\">Guten Tag,<br>\n<br>\nIhr Profil könnte zu dieser Stelle passen. Sehen Sie sich die Stelle an, wenn Sie interessiert sind.<br>\n<br>\nBürokraft Auftragsbearbeitung (m/w/d)<br>\nBeispiel Handel GmbH<br>\nBerlin<br>\nAnstellungsart: Teilzeit<br>\nArbeitsort: Büro<br>\n<br>\nJob anzeigen: https://de.indeed.com/pagead/clk/dl?from=SYNTHQ_xxxxxxxxxx&amp;mo=r&amp;ad=SYNTHQxxxxxxxxxxxx&amp;xkcb=SYNTHQxxxxxxxxxxxx&amp;camk=SYNTHQxxxxxxxx%3D%3D<br>\n<br>\nMöchten Sie mehr Job-Vorschläge wie diesen erhalten?<br>\nNein: https://cts.indeed.com/SYNTH/SYNTHPxxxxxxxxxxxxxxxx<br>\n</div></body></html>",
+ "public_job_ids": {},
+ "observed_llm_jobs": [
+  {
+   "title": "Bürokraft Auftragsbearbeitung (m/w/d)",
+   "company": "Beispiel Handel GmbH",
+   "location": "Berlin"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "fixture_id": "indeed_jobalert_01",
+ "platform": "indeed",
+ "template": "jobalert",
+ "sender": "donotreply@jobalert.indeed.com",
+ "subject": "Werkstudent IT-Administration (m/w/d) bei Nordlicht Systemhaus GmbH und 2 weitere neue Jobs",
+ "date": "2026-01-15",
+ "source": "invented sample data (tools/make_sample_fixtures.py)",
+ "email_id": "fixture-indeed_jobalert_01",
+ "text": "Indeed Job-Benachrichtigung\n3 werkstudent it Jobs in Berlin\n\nPassende Ergebnisse auf Indeed anzeigen: https://de.indeed.com/jobs?q=werkstudent+it&l=Berlin&alid=SYNTHQxxxxxxxxxxxx&tmtk=SYNTHQxxxxxxxxxx\n\n\nWerkstudent IT-Administration (m/w/d)\nNordlicht Systemhaus GmbH - Berlin\nBetreuung von Windows-Clients und Microsoft 365 im Team.\nGerade geschaltet\nhttps://de.indeed.com/rc/clk/dl?jk=0000000000000a01&from=ja&tk=SYNTHQxxxxxxxxxx&alid=SYNTHQxxxxxxxxxxxxxxxxxx&tmtk=SYNTHQxxxxxxxxxx\n\nStudentische Aushilfe Datenpflege (m/w/d)\nExample Retail GmbH - Berlin-Mitte\nPflege von Artikelstammdaten im ERP-System.\nVor 2 Tagen geschaltet\nhttps://de.indeed.com/rc/clk/dl?jk=0000000000000b02&from=ja&tk=SYNTHQxxxxxxxxxx&alid=SYNTHQxxxxxxxxxxxxxxxxxx&tmtk=SYNTHQxxxxxxxxxx\n\nMitarbeiter Helpdesk (m/w/d) Teilzeit\nMuster Service GmbH - Berlin\nGesponsert\nhttps://de.indeed.com/pagead/clk/dl?from=SYNTHQ_xxxxxxxxxx&mo=r&ad=SYNTHQxxxxxxxxxxxx&xkcb=SYNTHQxxxxxxxxxxxx&camk=SYNTHQxxxxxxxx%3D%3D\n\nGeben Sie diese E-Mail nicht weiter: https://de.indeed.com/SYNTHQxxxx\n",
+ "html": "<html lang=\"de\"><head><meta charset=\"utf-8\"></head><body><div class=\"alert\">Indeed Job-Benachrichtigung<br>\n3 werkstudent it Jobs in Berlin<br>\n<br>\nPassende Ergebnisse auf Indeed anzeigen: https://de.indeed.com/jobs?q=werkstudent+it&amp;l=Berlin&amp;alid=SYNTHQxxxxxxxxxxxx&amp;tmtk=SYNTHQxxxxxxxxxx<br>\n<br>\n<br>\nWerkstudent IT-Administration (m/w/d)<br>\nNordlicht Systemhaus GmbH - Berlin<br>\nBetreuung von Windows-Clients und Microsoft 365 im Team.<br>\nGerade geschaltet<br>\nhttps://de.indeed.com/rc/clk/dl?jk=0000000000000a01&amp;from=ja&amp;tk=SYNTHQxxxxxxxxxx&amp;alid=SYNTHQxxxxxxxxxxxxxxxxxx&amp;tmtk=SYNTHQxxxxxxxxxx<br>\n<br>\nStudentische Aushilfe Datenpflege (m/w/d)<br>\nExample Retail GmbH - Berlin-Mitte<br>\nPflege von Artikelstammdaten im ERP-System.<br>\nVor 2 Tagen geschaltet<br>\nhttps://de.indeed.com/rc/clk/dl?jk=0000000000000b02&amp;from=ja&amp;tk=SYNTHQxxxxxxxxxx&amp;alid=SYNTHQxxxxxxxxxxxxxxxxxx&amp;tmtk=SYNTHQxxxxxxxxxx<br>\n<br>\nMitarbeiter Helpdesk (m/w/d) Teilzeit<br>\nMuster Service GmbH - Berlin<br>\nGesponsert<br>\nhttps://de.indeed.com/pagead/clk/dl?from=SYNTHQ_xxxxxxxxxx&amp;mo=r&amp;ad=SYNTHQxxxxxxxxxxxx&amp;xkcb=SYNTHQxxxxxxxxxxxx&amp;camk=SYNTHQxxxxxxxx%3D%3D<br>\n<br>\nGeben Sie diese E-Mail nicht weiter: https://de.indeed.com/SYNTHQxxxx<br>\n</div></body></html>",
+ "public_job_ids": {
+  "indeed": [
+   "0000000000000a01",
+   "0000000000000b02"
+  ]
+ },
+ "observed_llm_jobs": [
+  {
+   "title": "Werkstudent IT-Administration (m/w/d)",
+   "company": "Nordlicht Systemhaus GmbH",
+   "location": "Berlin"
+  },
+  {
+   "title": "Studentische Aushilfe Datenpflege (m/w/d)",
+   "company": "Example Retail GmbH",
+   "location": "Berlin-Mitte"
+  },
+  {
+   "title": "Mitarbeiter Helpdesk (m/w/d) Teilzeit",
+   "company": "Muster Service GmbH",
+   "location": "Berlin"
+  }
+ ]
+}

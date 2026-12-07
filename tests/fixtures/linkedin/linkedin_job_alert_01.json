@@ -1,0 +1,36 @@
+{
+ "fixture_id": "linkedin_job_alert_01",
+ "platform": "linkedin",
+ "template": "job_alert",
+ "sender": "jobalerts-noreply@linkedin.com",
+ "subject": "Musterkunde GmbH Werkstudent IT-Support (m/w/d) and 2 other jobs you may be interested in",
+ "date": "2026-01-15",
+ "source": "invented sample data (tools/make_sample_fixtures.py)",
+ "email_id": "fixture-linkedin_job_alert_01",
+ "text": "Your job alert for werkstudent it in Berlin\n3 new jobs match your preferences.\n\nWerkstudent IT-Support (m/w/d)\nMusterkunde GmbH\nBerlin\n\n3 school alumni\nView job: https://www.linkedin.com/comm/jobs/view/9000000101/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&midToken=SYNTHQxxxxxxxx&midSig=SYNTHQxxxxxxxx&eid=SYNTHQ-xxxxxxxx-xx&otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx\n---------------------------------------------------------\n\nWorking Student Process Automation (f/m/x)\nBeispiel Software AG\nBerlin (Hybrid)\n\nView job: https://www.linkedin.com/comm/jobs/view/9000000102/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&midToken=SYNTHQxxxxxxxx&midSig=SYNTHQxxxxxxxx&eid=SYNTHQ-xxxxxxxx-xx&otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx\n---------------------------------------------------------\n\nWerkstudent*in ERP & Business Applications\nSpreeblick Handel GmbH\nBerlin\n\nActively recruiting\nView job: https://www.linkedin.com/comm/jobs/view/9000000103/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&midToken=SYNTHQxxxxxxxx&midSig=SYNTHQxxxxxxxx&eid=SYNTHQ-xxxxxxxx-xx&otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx\n---------------------------------------------------------\n\nSee all jobs on LinkedIn: https://www.linkedin.com/comm/jobs/search?keywords=SYNTHQxxxx&eid=SYNTHQxxxx\n\nThis email was intended for Max Mustermann (Student). Learn why we included this: https://www.linkedin.com/help/linkedin/answer/SYNTHQxxxx\n",
+ "html": "<html lang=\"de\"><head><meta charset=\"utf-8\"></head><body><div class=\"alert\">Your job alert for werkstudent it in Berlin<br>\n3 new jobs match your preferences.<br>\n<br>\nWerkstudent IT-Support (m/w/d)<br>\nMusterkunde GmbH<br>\nBerlin<br>\n<br>\n3 school alumni<br>\nView job: https://www.linkedin.com/comm/jobs/view/9000000101/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;midToken=SYNTHQxxxxxxxx&amp;midSig=SYNTHQxxxxxxxx&amp;eid=SYNTHQ-xxxxxxxx-xx&amp;otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx<br>\n---------------------------------------------------------<br>\n<br>\nWorking Student Process Automation (f/m/x)<br>\nBeispiel Software AG<br>\nBerlin (Hybrid)<br>\n<br>\nView job: https://www.linkedin.com/comm/jobs/view/9000000102/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;midToken=SYNTHQxxxxxxxx&amp;midSig=SYNTHQxxxxxxxx&amp;eid=SYNTHQ-xxxxxxxx-xx&amp;otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx<br>\n---------------------------------------------------------<br>\n<br>\nWerkstudent*in ERP &amp; Business Applications<br>\nSpreeblick Handel GmbH<br>\nBerlin<br>\n<br>\nActively recruiting<br>\nView job: https://www.linkedin.com/comm/jobs/view/9000000103/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;midToken=SYNTHQxxxxxxxx&amp;midSig=SYNTHQxxxxxxxx&amp;eid=SYNTHQ-xxxxxxxx-xx&amp;otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx<br>\n---------------------------------------------------------<br>\n<br>\nSee all jobs on LinkedIn: https://www.linkedin.com/comm/jobs/search?keywords=SYNTHQxxxx&amp;eid=SYNTHQxxxx<br>\n<br>\nThis email was intended for Max Mustermann (Student). Learn why we included this: https://www.linkedin.com/help/linkedin/answer/SYNTHQxxxx<br>\n</div></body></html>",
+ "public_job_ids": {
+  "linkedin": [
+   "9000000101",
+   "9000000102",
+   "9000000103"
+  ]
+ },
+ "observed_llm_jobs": [
+  {
+   "title": "Werkstudent IT-Support (m/w/d)",
+   "company": "Musterkunde GmbH",
+   "location": "Berlin"
+  },
+  {
+   "title": "Working Student Process Automation (f/m/x)",
+   "company": "Beispiel Software AG",
+   "location": "Berlin (Hybrid)"
+  },
+  {
+   "title": "Werkstudent*in ERP & Business Applications",
+   "company": "Spreeblick Handel GmbH",
+   "location": "Berlin"
+  }
+ ]
+}

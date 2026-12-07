@@ -1,0 +1,9 @@
+{
+  "documents": [
+    {"id": "CV_A", "type": "cv", "label": "Lebenslauf IT-Support", "path": "CV/cv_a_example.pdf"},
+    {"id": "CV_B", "type": "cv", "label": "Lebenslauf Automatisierung", "path": "CV/cv_b_example.pdf"},
+    {"id": "CV_C", "type": "cv", "label": "Lebenslauf Verwaltung", "path": "CV/cv_c_example.pdf"},
+    {"id": "AZ_MUSTER", "type": "arbeitszeugnis", "label": "Arbeitszeugnis Musterkunde GmbH", "issuer": "Musterkunde GmbH",
+     "path": "Certificate/arbeitszeugnis_example.pdf", "relevance": {"A": "high", "B": "high", "C": "medium"}}
+  ]
+}

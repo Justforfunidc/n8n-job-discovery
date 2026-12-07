@@ -1,0 +1,30 @@
+{
+ "fixture_id": "linkedin_job_alert_02",
+ "platform": "linkedin",
+ "template": "job_alert",
+ "sender": "jobalerts-noreply@linkedin.com",
+ "subject": "Havelblick Systemhaus GmbH Werkstudent Systemadministration (m/w/d) and 1 other jobs you may be interested in",
+ "date": "2026-01-15",
+ "source": "invented sample data (tools/make_sample_fixtures.py)",
+ "email_id": "fixture-linkedin_job_alert_02",
+ "text": "Your job alert for werkstudent systemadministration in Berlin\n2 new jobs match your preferences.\n\nWerkstudent Systemadministration (m/w/d)\nHavelblick Systemhaus GmbH\nBerlin\n\nView job: https://www.linkedin.com/comm/jobs/view/9000000201/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&midToken=SYNTHQxxxxxxxx&midSig=SYNTHQxxxxxxxx&eid=SYNTHQ-xxxxxxxx-xx&otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx\n---------------------------------------------------------\n\nWerkstudent Systemadministration (m/w/d)\nKiezdaten UG\nPotsdam\n\nBe an early applicant\nView job: https://www.linkedin.com/comm/jobs/view/9000000202/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&midToken=SYNTHQxxxxxxxx&midSig=SYNTHQxxxxxxxx&eid=SYNTHQ-xxxxxxxx-xx&otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx\n---------------------------------------------------------\n\nSee all jobs on LinkedIn: https://www.linkedin.com/comm/jobs/search?keywords=SYNTHQxxxx&eid=SYNTHQxxxx\n\nThis email was intended for Max Mustermann (Student). Learn why we included this: https://www.linkedin.com/help/linkedin/answer/SYNTHQxxxx\n",
+ "html": "<html lang=\"de\"><head><meta charset=\"utf-8\"></head><body><div class=\"alert\">Your job alert for werkstudent systemadministration in Berlin<br>\n2 new jobs match your preferences.<br>\n<br>\nWerkstudent Systemadministration (m/w/d)<br>\nHavelblick Systemhaus GmbH<br>\nBerlin<br>\n<br>\nView job: https://www.linkedin.com/comm/jobs/view/9000000201/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;midToken=SYNTHQxxxxxxxx&amp;midSig=SYNTHQxxxxxxxx&amp;eid=SYNTHQ-xxxxxxxx-xx&amp;otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx<br>\n---------------------------------------------------------<br>\n<br>\nWerkstudent Systemadministration (m/w/d)<br>\nKiezdaten UG<br>\nPotsdam<br>\n<br>\nBe an early applicant<br>\nView job: https://www.linkedin.com/comm/jobs/view/9000000202/?trackingId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;refId=SYNTHQxxxxxxxxxxxxxxxx%3D%3D&amp;midToken=SYNTHQxxxxxxxx&amp;midSig=SYNTHQxxxxxxxx&amp;eid=SYNTHQ-xxxxxxxx-xx&amp;otpToken=SYNTHQxxxxxxxxxxxxxxxxxxxx<br>\n---------------------------------------------------------<br>\n<br>\nSee all jobs on LinkedIn: https://www.linkedin.com/comm/jobs/search?keywords=SYNTHQxxxx&amp;eid=SYNTHQxxxx<br>\n<br>\nThis email was intended for Max Mustermann (Student). Learn why we included this: https://www.linkedin.com/help/linkedin/answer/SYNTHQxxxx<br>\n</div></body></html>",
+ "public_job_ids": {
+  "linkedin": [
+   "9000000201",
+   "9000000202"
+  ]
+ },
+ "observed_llm_jobs": [
+  {
+   "title": "Werkstudent Systemadministration (m/w/d)",
+   "company": "Havelblick Systemhaus GmbH",
+   "location": "Berlin"
+  },
+  {
+   "title": "Werkstudent Systemadministration (m/w/d)",
+   "company": "Kiezdaten UG",
+   "location": "Potsdam"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "fixture_id": "stepstone_recommendation_01",
+ "platform": "stepstone",
+ "template": "recommendation",
+ "sender": "info@jobagent.stepstone.de",
+ "subject": "Max, our recommendation: Sachbearbeitung Auftragsabwicklung (m/w/d)",
+ "date": "2026-01-15",
+ "source": "invented sample data (tools/make_sample_fixtures.py)",
+ "email_id": "fixture-stepstone_recommendation_01",
+ "text": "Hi Max - it's a match!\n\nBased on your profile and recent search activity, this job looks like a great fit for you.\n\nSachbearbeitung Auftragsabwicklung (m/w/d)\nBeispiel Logistik GmbH\n10115 Berlin Feste Anstellung Teilzeit  3 days ago\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx1\n\nSee all matching jobs: https://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx9\n",
+ "html": "<html lang=\"de\"><head><meta charset=\"utf-8\"></head><body><div class=\"alert\">Hi Max - it's a match!<br>\n<br>\nBased on your profile and recent search activity, this job looks like a great fit for you.<br>\n<br>\nSachbearbeitung Auftragsabwicklung (m/w/d)<br>\nBeispiel Logistik GmbH<br>\n10115 Berlin Feste Anstellung Teilzeit  3 days ago<br>\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx1<br>\n<br>\nSee all matching jobs: https://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx9<br>\n</div></body></html>",
+ "public_job_ids": {},
+ "observed_llm_jobs": [
+  {
+   "title": "Sachbearbeitung Auftragsabwicklung (m/w/d)",
+   "company": "Beispiel Logistik GmbH",
+   "location": "10115 Berlin"
+  }
+ ]
+}

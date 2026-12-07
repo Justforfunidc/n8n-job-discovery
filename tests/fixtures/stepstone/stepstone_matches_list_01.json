@@ -1,0 +1,30 @@
+{
+ "fixture_id": "stepstone_matches_list_01",
+ "platform": "stepstone",
+ "template": "matches_list",
+ "sender": "info@jobagent.stepstone.de",
+ "subject": "Musterkunde GmbH and 1 other company are looking for candidates like you",
+ "date": "2026-01-15",
+ "source": "invented sample data (tools/make_sample_fixtures.py)",
+ "email_id": "fixture-stepstone_matches_list_01",
+ "text": "Check out your latest matches...\n-------------------------------------------------\n\nHi Max,\n\nWe found these new jobs that match your search for Werkstudent, Berlin.\n\n\nGood Fit\n\n\nWerkstudent Kundenservice und Auftragsbearbeit...\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx2\nMusterkunde GmbH\nBerlin\n\nStudentenjobs, Werkstudent\nTeilzeit\n\n\n\nGood Fit\n\n\nWerkstudent*in (m/w/d) IT-Inventarisierung\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx3\nBeispiel Immobilien GmbH\nBerlin\n\nStudentenjobs, Werkstudent\nTeilzeit\n\n\n\nGood Fit\n\n\nWerkstudent Kundenservice und Auftragsbearbeit...\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx4\nMusterkunde GmbH\nBerlin\n\nStudentenjobs, Werkstudent\nTeilzeit\n\n\n\nSee all matching jobs: https://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx8\n\nTerms of use: https://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx7\n",
+ "html": "<html lang=\"de\"><head><meta charset=\"utf-8\"></head><body><div class=\"alert\">Check out your latest matches...<br>\n-------------------------------------------------<br>\n<br>\nHi Max,<br>\n<br>\nWe found these new jobs that match your search for Werkstudent, Berlin.<br>\n<br>\n<br>\nGood Fit<br>\n<br>\n<br>\nWerkstudent Kundenservice und Auftragsbearbeit...<br>\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx2<br>\nMusterkunde GmbH<br>\nBerlin<br>\n<br>\nStudentenjobs, Werkstudent<br>\nTeilzeit<br>\n<br>\n<br>\n<br>\nGood Fit<br>\n<br>\n<br>\nWerkstudent*in (m/w/d) IT-Inventarisierung<br>\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx3<br>\nBeispiel Immobilien GmbH<br>\nBerlin<br>\n<br>\nStudentenjobs, Werkstudent<br>\nTeilzeit<br>\n<br>\n<br>\n<br>\nGood Fit<br>\n<br>\n<br>\nWerkstudent Kundenservice und Auftragsbearbeit...<br>\nhttps://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx4<br>\nMusterkunde GmbH<br>\nBerlin<br>\n<br>\nStudentenjobs, Werkstudent<br>\nTeilzeit<br>\n<br>\n<br>\n<br>\nSee all matching jobs: https://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx8<br>\n<br>\nTerms of use: https://click.stepstone.de/f/a/SYNTHPxxxxxxxxxxxxxxxx~~/SYNTHPx~/SYNTHPxxxxxxxxxxxxxxxxxxxxxxxx7<br>\n</div></body></html>",
+ "public_job_ids": {},
+ "observed_llm_jobs": [
+  {
+   "title": "Werkstudent Kundenservice und Auftragsbearbeitung (m/w/d)",
+   "company": "Musterkunde GmbH",
+   "location": "Berlin"
+  },
+  {
+   "title": "Werkstudent*in (m/w/d) IT-Inventarisierung",
+   "company": "Beispiel Immobilien GmbH",
+   "location": "Berlin"
+  },
+  {
+   "title": "Werkstudent Kundenservice und Auftragsbearbeitung (m/w/d)",
+   "company": "Musterkunde GmbH",
+   "location": "Berlin"
+  }
+ ]
+}

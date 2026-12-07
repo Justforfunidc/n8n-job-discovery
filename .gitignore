@@ -1,0 +1,47 @@
+# --- Secrets -------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+*client_secret*.json
+*token*.json
+n8n_api_key*
+
+# --- Private application data (must stay outside the repo) ---------------
+# anchored: the invented example in examples/application_documents/ must stay tracked
+/Application_Documents/
+n8n_build/
+portal_packages/
+test_packages/
+*_snapshot_*.json
+*_snapshot_*.csv
+# raw n8n execution dumps (contain e-mails and tracking links)
+exec_*.json
+*execution*.json
+# backfill / legacy-fingerprint inputs for the build tools (contain real vacancies)
+backfill*.json
+legacy_fp*.json
+!/examples/application_documents/**
+
+# --- Private working notes ------------------------------------------------
+CLAUDE.md
+PROJECT_STATUS.md
+audit/
+.claude/
+
+# --- Generated -----------------------------------------------------------
+__pycache__/
+*.py[cod]
+node_modules/
+*.log
+
+# --- OS / editor ---------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

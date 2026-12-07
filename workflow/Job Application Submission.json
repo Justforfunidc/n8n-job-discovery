@@ -1,0 +1,560 @@
+{
+  "name": "Job Application Submission",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000142640898",
+      "name": "Manual Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Job Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Jobs",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        220,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000084830490",
+      "name": "Read Jobs",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// n8n Code node \"Select Submissions\" (run once for all items) — Job Application Submission\n// Status flow (statuses marked * are set ONLY by the user in the Sheet; the workflow never sets them):\n//   approved*      -> verified recipient?  yes: PREVIEW (identical e-mail + attachments) to the candidate's own\n//                                               address -> preview_sent (+ email_fp in notes)\n//                                          no : portal_required (later browser-based submission)\n//   send_approved* -> content fingerprint unchanged since the preview? yes: 'sending' -> send -> submitted (+date)\n//                                                                         no : back to approved (new preview)\n//   sending        -> left over from an interrupted run: never resent -> check_sent (verify the Sent folder)\n// (Gmail drafts are not used: the existing credentials have no draft permission.)\n\nconst LIMIT = 10;\nconst TEST_MODE = false;          // test variant: up to LIMIT prepared rows; every e-mail goes to OWN_ADDRESS; no Sheet writes\nconst OWN_ADDRESS = \"\";           // candidate's own address (deploy-time), receives previews\nconst EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$/;\nconst str = (v) => (v === null || v === undefined) ? '' : String(v).trim();\nconst last = (notes, re) => { const m = [...str(notes).matchAll(re)].pop(); return m ? m[1] : ''; };\n\n// Fingerprint of what would be sent (recipient, subject, body, attachment ids). FNV-1a 32 + length.\nfunction fp(s) {\n  const t = String(s || '').replace(/\\r\\n/g, '\\n').trim();\n  let h = 0x811c9dc5;\n  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }\n  return `${h.toString(16).padStart(8, '0')}-${t.length}`;\n}\nconst emailFp = (to, letter, att) => fp(`${to.toLowerCase()}\\n${att}\\n${String(letter).replace(/\\r\\n/g, '\\n').trim()}`);\n\nconst out = [];\nfor (const item of $input.all()) {\n  const r = item.json || {};\n  const status = str(r.application_status);\n  const letter = str(r.cover_letter);\n  const att = last(r.notes, /attachments=([A-Z_,]+)/g);\n  const base = { job_key: str(r.job_key), title: str(r.title), company: str(r.company), existing_notes: str(r.notes),\n                 status, cover_letter: letter, attachments: att, own_address: OWN_ADDRESS };\n  const closed = str(r.job_availability) === 'closed_confirmed' || ['expired', 'removed'].includes(str(r.job_check));\n\n  if (TEST_MODE) {\n    if (!['awaiting_approval', 'needs_review'].includes(status) || !letter) continue;\n    out.push({ json: { ...base, action: 'preview', recipient: OWN_ADDRESS, recipient_source: 'test (own address)',\n                       email_fp: emailFp(OWN_ADDRESS, letter, att), test: true } });\n    continue;\n  }\n  if (status === 'sending') {\n    if (!/check_sent/.test(str(r.notes))) out.push({ json: { ...base, action: 'flag', new_status: 'check_sent',\n      note: 'previous send was interrupted; check the Gmail Sent folder (not resent)' } });\n    continue;\n  }\n  if (!['approved', 'send_approved'].includes(status)) continue;\n  if (closed) { out.push({ json: { ...base, action: 'flag', new_status: 'needs_review', note: 'vacancy reported closed/removed; not sent' } }); continue; }\n  if (!letter) { out.push({ json: { ...base, action: 'flag', new_status: 'needs_review', note: `${status} but no letter` } }); continue; }\n\n  const to = str(r.application_email);\n  if (!EMAIL.test(to)) {\n    out.push({ json: { ...base, action: 'flag', new_status: 'portal_required',\n      note: 'no verified application e-mail; apply via the employer portal/job page (browser-based submission later)' } });\n    continue;\n  }\n  const current = emailFp(to, letter, att);\n  const recipientSource = str(r.application_email_source) || 'entered in sheet';\n  if (status === 'approved') {\n    out.push({ json: { ...base, action: 'preview', recipient: to, recipient_source: recipientSource, email_fp: current } });\n  } else {\n    const previewed = last(r.notes, /email_fp=([0-9a-f]{8}-\\d+)/g);\n    if (!previewed) out.push({ json: { ...base, action: 'flag', new_status: 'approved', note: 'send_approved without preview; a preview will be sent first' } });\n    else if (previewed !== current) out.push({ json: { ...base, action: 'flag', new_status: 'approved',\n      note: 'recipient, letter or attachments changed after the preview; a new preview will be sent' } });\n    else out.push({ json: { ...base, action: 'send', recipient: to, recipient_source: recipientSource, email_fp: current } });\n  }\n}\nreturn out.slice(0, LIMIT);\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000190920967",
+      "name": "Select Submissions"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a-preview",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "preview",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "preview"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a-send",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "send",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "send"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "a-flag",
+                    "leftValue": "={{ $json.action }}",
+                    "rightValue": "flag",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "flag"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        660,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000055192183",
+      "name": "Route"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n Code node \"Build Email\" / \"Build Final Email\" (run once for each item) — Job Application Submission\n// Builds subject/body from the saved package and attaches the selected CV + Arbeitszeugnisse listed in\n// notes (attachments=...). Documents are embedded at deploy time from document_registry.json\n// (DOCS = { id: { fileName, mimeType, b64 } }); the project copy contains none.\n// PREVIEW = true: e-mail goes to the candidate's own address with a review header; otherwise the final e-mail.\n\nconst DOCS = {};\nconst PREVIEW = true;\nconst TEST_MODE = false;\n\nconst s = $('Select Submissions').item.json;\nconst pkg = String(s.cover_letter || '').replace(/\\r\\n/g, '\\n').trim();\nconst lines = pkg.split('\\n');\nlet subject = '';\nif (/^(Betreff|Subject):/i.test(lines[0] || '')) subject = lines.shift().replace(/^(Betreff|Subject):\\s*/i, '').trim();\nconst body = lines.join('\\n').trim();\nif (!subject || body.length < 200) throw new Error(`package for ${s.job_key} is incomplete (subject/body)`);\nif (!s.own_address) throw new Error('own address missing (deploy-time setting)');\n\nconst ids = String(s.attachments || '').split(',').map((x) => x.trim()).filter(Boolean);\nconst missing = ids.filter((id) => !DOCS[id]);\nif (!ids.length || missing.length) throw new Error(`attachments missing for ${s.job_key}: ${missing.join(',') || 'none listed'}`);\nconst names = ids.map((id) => DOCS[id].fileName);\n\nlet to = s.recipient, mailSubject = subject, mailBody = body;\nif (PREVIEW) {\n  to = s.own_address;\n  mailSubject = `[VORSCHAU – nicht an Arbeitgeber gesendet] ${subject}`;\n  mailBody = [\n    'VORSCHAU deiner Bewerbung – diese E-Mail ging nur an dich.',\n    `Empfänger (Arbeitgeber): ${s.recipient} (Quelle: ${s.recipient_source})`,\n    `Betreff: ${subject}`,\n    `Anlagen: ${names.join(', ')}`,\n    `Stelle: ${s.title} – ${s.company}`,\n    `Prüfkennung: ${s.email_fp}`,\n    'Zum Senden: in der Tabelle application_status auf \"send_approved\" setzen. Änderungen am Anschreiben,',\n    'Empfänger oder an den Anlagen erzeugen automatisch eine neue Vorschau.',\n    '',\n    '------------------------------------------------------------',\n    '',\n    body,\n  ].join('\\n');\n}\nif (TEST_MODE && to !== s.own_address) throw new Error('test mode: every e-mail must go to the own address');\n\nconst binary = {};\nids.forEach((id, i) => {\n  binary[`att_${i}`] = { data: DOCS[id].b64, mimeType: DOCS[id].mimeType || 'application/pdf', fileName: DOCS[id].fileName };\n});\nreturn { json: { job_key: s.job_key, to, subject: mailSubject, body: mailBody,\n                 attachment_props: Object.keys(binary).join(','), attachment_names: names }, binary };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -200
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000106404664",
+      "name": "Build Email"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "={{ $json.attachment_props }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1100,
+        -200
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000250407039",
+      "name": "Send Preview (own address)",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_SEND_CREDENTIAL_ID",
+          "name": "Gmail (send)"
+        }
+      },
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n Code nodes of Job Application Submission (run once for each item); MODE set at build time:\n//   'preview' after the preview e-mail to the own address -> preview_sent (+ email_fp in notes)\n//   'sending' before the final send                       -> sending (written BEFORE sending: no resend after a crash)\n//   'sent'    after the final Gmail send (onError: continue) -> submitted + application_date | check_sent\n//   'flag'    portal_required / check_sent / needs_review / approved\n// Output ONLY job_key, application_status, application_date (sent) and notes (existing notes kept).\n\nconst MODE = 'preview';\nconst now = new Date().toISOString();\nconst sel = $('Select Submissions').item.json;\nconst notes = (extra) => [sel.existing_notes || '', extra].filter(Boolean).join(' | ');\nconst sentOk = (r) => Boolean(r && r.id && Array.isArray(r.labelIds) && r.labelIds.includes('SENT') && !r.error);\nlet item;\n\nif (MODE === 'preview') {\n  if (!sentOk($json)) throw new Error(`preview e-mail for ${sel.job_key} was not confirmed by Gmail`);\n  item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'preview_sent',\n    notes: notes(`preview sent to own address ${now.slice(0, 16)} to=${sel.recipient} (${sel.recipient_source}) ` +\n      `attachments=${sel.attachments} email_fp=${sel.email_fp} -> review, then set send_approved`) };\n} else if (MODE === 'sending') {\n  item = { job_key: sel.job_key, application_status: 'sending', notes: notes(`sending ${now.slice(0, 16)} email_fp=${sel.email_fp}`) };\n} else if (MODE === 'sent') {\n  if (sentOk($json)) {\n    item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'submitted', application_date: now.slice(0, 10),\n      notes: notes(`submitted ${now.slice(0, 16)} to=${sel.recipient} gmail_message_id=${$json.id} email_fp=${sel.email_fp}`) };\n    if (sel.test) delete item.application_date;\n  } else {\n    // An error after the request may still mean Gmail sent it: never resend automatically.\n    item = { job_key: sel.job_key, application_status: 'check_sent',\n      notes: notes(`send not confirmed ${now.slice(0, 16)} (${String($json.error?.message || $json.error || 'no SENT label').slice(0, 120)}); ` +\n        'check the Gmail Sent folder; not resent automatically') };\n  }\n} else {\n  item = { job_key: sel.job_key, application_status: sel.new_status, notes: notes(`${sel.new_status} ${now.slice(0, 16)}: ${sel.note}`) };\n}\nreturn { json: item };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        -200
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000147563161",
+      "name": "Preview Result"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n Code nodes of Job Application Submission (run once for each item); MODE set at build time:\n//   'preview' after the preview e-mail to the own address -> preview_sent (+ email_fp in notes)\n//   'sending' before the final send                       -> sending (written BEFORE sending: no resend after a crash)\n//   'sent'    after the final Gmail send (onError: continue) -> submitted + application_date | check_sent\n//   'flag'    portal_required / check_sent / needs_review / approved\n// Output ONLY job_key, application_status, application_date (sent) and notes (existing notes kept).\n\nconst MODE = 'sending';\nconst now = new Date().toISOString();\nconst sel = $('Select Submissions').item.json;\nconst notes = (extra) => [sel.existing_notes || '', extra].filter(Boolean).join(' | ');\nconst sentOk = (r) => Boolean(r && r.id && Array.isArray(r.labelIds) && r.labelIds.includes('SENT') && !r.error);\nlet item;\n\nif (MODE === 'preview') {\n  if (!sentOk($json)) throw new Error(`preview e-mail for ${sel.job_key} was not confirmed by Gmail`);\n  item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'preview_sent',\n    notes: notes(`preview sent to own address ${now.slice(0, 16)} to=${sel.recipient} (${sel.recipient_source}) ` +\n      `attachments=${sel.attachments} email_fp=${sel.email_fp} -> review, then set send_approved`) };\n} else if (MODE === 'sending') {\n  item = { job_key: sel.job_key, application_status: 'sending', notes: notes(`sending ${now.slice(0, 16)} email_fp=${sel.email_fp}`) };\n} else if (MODE === 'sent') {\n  if (sentOk($json)) {\n    item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'submitted', application_date: now.slice(0, 10),\n      notes: notes(`submitted ${now.slice(0, 16)} to=${sel.recipient} gmail_message_id=${$json.id} email_fp=${sel.email_fp}`) };\n    if (sel.test) delete item.application_date;\n  } else {\n    // An error after the request may still mean Gmail sent it: never resend automatically.\n    item = { job_key: sel.job_key, application_status: 'check_sent',\n      notes: notes(`send not confirmed ${now.slice(0, 16)} (${String($json.error?.message || $json.error || 'no SENT label').slice(0, 120)}); ` +\n        'check the Gmail Sent folder; not resent automatically') };\n  }\n} else {\n  item = { job_key: sel.job_key, application_status: sel.new_status, notes: notes(`${sel.new_status} ${now.slice(0, 16)}: ${sel.note}`) };\n}\nreturn { json: item };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000153218527",
+      "name": "Prepare Sending"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Job Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Jobs",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "job_key"
+          ],
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1100,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000176782552",
+      "name": "Save Sending State",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "disabled": false
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n Code node \"Build Email\" / \"Build Final Email\" (run once for each item) — Job Application Submission\n// Builds subject/body from the saved package and attaches the selected CV + Arbeitszeugnisse listed in\n// notes (attachments=...). Documents are embedded at deploy time from document_registry.json\n// (DOCS = { id: { fileName, mimeType, b64 } }); the project copy contains none.\n// PREVIEW = true: e-mail goes to the candidate's own address with a review header; otherwise the final e-mail.\n\nconst DOCS = {};\nconst PREVIEW = false;\nconst TEST_MODE = false;\n\nconst s = $('Select Submissions').item.json;\nconst pkg = String(s.cover_letter || '').replace(/\\r\\n/g, '\\n').trim();\nconst lines = pkg.split('\\n');\nlet subject = '';\nif (/^(Betreff|Subject):/i.test(lines[0] || '')) subject = lines.shift().replace(/^(Betreff|Subject):\\s*/i, '').trim();\nconst body = lines.join('\\n').trim();\nif (!subject || body.length < 200) throw new Error(`package for ${s.job_key} is incomplete (subject/body)`);\nif (!s.own_address) throw new Error('own address missing (deploy-time setting)');\n\nconst ids = String(s.attachments || '').split(',').map((x) => x.trim()).filter(Boolean);\nconst missing = ids.filter((id) => !DOCS[id]);\nif (!ids.length || missing.length) throw new Error(`attachments missing for ${s.job_key}: ${missing.join(',') || 'none listed'}`);\nconst names = ids.map((id) => DOCS[id].fileName);\n\nlet to = s.recipient, mailSubject = subject, mailBody = body;\nif (PREVIEW) {\n  to = s.own_address;\n  mailSubject = `[VORSCHAU – nicht an Arbeitgeber gesendet] ${subject}`;\n  mailBody = [\n    'VORSCHAU deiner Bewerbung – diese E-Mail ging nur an dich.',\n    `Empfänger (Arbeitgeber): ${s.recipient} (Quelle: ${s.recipient_source})`,\n    `Betreff: ${subject}`,\n    `Anlagen: ${names.join(', ')}`,\n    `Stelle: ${s.title} – ${s.company}`,\n    `Prüfkennung: ${s.email_fp}`,\n    'Zum Senden: in der Tabelle application_status auf \"send_approved\" setzen. Änderungen am Anschreiben,',\n    'Empfänger oder an den Anlagen erzeugen automatisch eine neue Vorschau.',\n    '',\n    '------------------------------------------------------------',\n    '',\n    body,\n  ].join('\\n');\n}\nif (TEST_MODE && to !== s.own_address) throw new Error('test mode: every e-mail must go to the own address');\n\nconst binary = {};\nids.forEach((id, i) => {\n  binary[`att_${i}`] = { data: DOCS[id].b64, mimeType: DOCS[id].mimeType || 'application/pdf', fileName: DOCS[id].fileName };\n});\nreturn { json: { job_key: s.job_key, to, subject: mailSubject, body: mailBody,\n                 attachment_props: Object.keys(binary).join(','), attachment_names: names }, binary };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1320,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000161073202",
+      "name": "Build Final Email"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "={{ $json.attachment_props }}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000164005614",
+      "name": "Send Application",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "YOUR_GMAIL_SEND_CREDENTIAL_ID",
+          "name": "Gmail (send)"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n Code nodes of Job Application Submission (run once for each item); MODE set at build time:\n//   'preview' after the preview e-mail to the own address -> preview_sent (+ email_fp in notes)\n//   'sending' before the final send                       -> sending (written BEFORE sending: no resend after a crash)\n//   'sent'    after the final Gmail send (onError: continue) -> submitted + application_date | check_sent\n//   'flag'    portal_required / check_sent / needs_review / approved\n// Output ONLY job_key, application_status, application_date (sent) and notes (existing notes kept).\n\nconst MODE = 'sent';\nconst now = new Date().toISOString();\nconst sel = $('Select Submissions').item.json;\nconst notes = (extra) => [sel.existing_notes || '', extra].filter(Boolean).join(' | ');\nconst sentOk = (r) => Boolean(r && r.id && Array.isArray(r.labelIds) && r.labelIds.includes('SENT') && !r.error);\nlet item;\n\nif (MODE === 'preview') {\n  if (!sentOk($json)) throw new Error(`preview e-mail for ${sel.job_key} was not confirmed by Gmail`);\n  item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'preview_sent',\n    notes: notes(`preview sent to own address ${now.slice(0, 16)} to=${sel.recipient} (${sel.recipient_source}) ` +\n      `attachments=${sel.attachments} email_fp=${sel.email_fp} -> review, then set send_approved`) };\n} else if (MODE === 'sending') {\n  item = { job_key: sel.job_key, application_status: 'sending', notes: notes(`sending ${now.slice(0, 16)} email_fp=${sel.email_fp}`) };\n} else if (MODE === 'sent') {\n  if (sentOk($json)) {\n    item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'submitted', application_date: now.slice(0, 10),\n      notes: notes(`submitted ${now.slice(0, 16)} to=${sel.recipient} gmail_message_id=${$json.id} email_fp=${sel.email_fp}`) };\n    if (sel.test) delete item.application_date;\n  } else {\n    // An error after the request may still mean Gmail sent it: never resend automatically.\n    item = { job_key: sel.job_key, application_status: 'check_sent',\n      notes: notes(`send not confirmed ${now.slice(0, 16)} (${String($json.error?.message || $json.error || 'no SENT label').slice(0, 120)}); ` +\n        'check the Gmail Sent folder; not resent automatically') };\n  }\n} else {\n  item = { job_key: sel.job_key, application_status: sel.new_status, notes: notes(`${sel.new_status} ${now.slice(0, 16)}: ${sel.note}`) };\n}\nreturn { json: item };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000111536385",
+      "name": "Send Result"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// n8n Code nodes of Job Application Submission (run once for each item); MODE set at build time:\n//   'preview' after the preview e-mail to the own address -> preview_sent (+ email_fp in notes)\n//   'sending' before the final send                       -> sending (written BEFORE sending: no resend after a crash)\n//   'sent'    after the final Gmail send (onError: continue) -> submitted + application_date | check_sent\n//   'flag'    portal_required / check_sent / needs_review / approved\n// Output ONLY job_key, application_status, application_date (sent) and notes (existing notes kept).\n\nconst MODE = 'flag';\nconst now = new Date().toISOString();\nconst sel = $('Select Submissions').item.json;\nconst notes = (extra) => [sel.existing_notes || '', extra].filter(Boolean).join(' | ');\nconst sentOk = (r) => Boolean(r && r.id && Array.isArray(r.labelIds) && r.labelIds.includes('SENT') && !r.error);\nlet item;\n\nif (MODE === 'preview') {\n  if (!sentOk($json)) throw new Error(`preview e-mail for ${sel.job_key} was not confirmed by Gmail`);\n  item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'preview_sent',\n    notes: notes(`preview sent to own address ${now.slice(0, 16)} to=${sel.recipient} (${sel.recipient_source}) ` +\n      `attachments=${sel.attachments} email_fp=${sel.email_fp} -> review, then set send_approved`) };\n} else if (MODE === 'sending') {\n  item = { job_key: sel.job_key, application_status: 'sending', notes: notes(`sending ${now.slice(0, 16)} email_fp=${sel.email_fp}`) };\n} else if (MODE === 'sent') {\n  if (sentOk($json)) {\n    item = { job_key: sel.job_key, application_status: sel.test ? sel.status : 'submitted', application_date: now.slice(0, 10),\n      notes: notes(`submitted ${now.slice(0, 16)} to=${sel.recipient} gmail_message_id=${$json.id} email_fp=${sel.email_fp}`) };\n    if (sel.test) delete item.application_date;\n  } else {\n    // An error after the request may still mean Gmail sent it: never resend automatically.\n    item = { job_key: sel.job_key, application_status: 'check_sent',\n      notes: notes(`send not confirmed ${now.slice(0, 16)} (${String($json.error?.message || $json.error || 'no SENT label').slice(0, 120)}); ` +\n        'check the Gmail Sent folder; not resent automatically') };\n  }\n} else {\n  item = { job_key: sel.job_key, application_status: sel.new_status, notes: notes(`${sel.new_status} ${now.slice(0, 16)}: ${sel.note}`) };\n}\nreturn { json: item };\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        200
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000109860721",
+      "name": "Flag Result"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Job Application Tracker",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Jobs",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "job_key"
+          ],
+          "schema": []
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1980,
+        0
+      ],
+      "id": "9c3d4e5f-0000-4000-8000-000112060030",
+      "name": "Save Result",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "YOUR_GOOGLE_SHEETS_CREDENTIAL_ID",
+          "name": "Google Sheets"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "disabled": false
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Jobs": {
+      "main": [
+        [
+          {
+            "node": "Select Submissions",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Submissions": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Build Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Sending",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Flag Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Email": {
+      "main": [
+        [
+          {
+            "node": "Send Preview (own address)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Preview (own address)": {
+      "main": [
+        [
+          {
+            "node": "Preview Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preview Result": {
+      "main": [
+        [
+          {
+            "node": "Save Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Sending": {
+      "main": [
+        [
+          {
+            "node": "Save Sending State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Sending State": {
+      "main": [
+        [
+          {
+            "node": "Build Final Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Final Email": {
+      "main": [
+        [
+          {
+            "node": "Send Application",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Application": {
+      "main": [
+        [
+          {
+            "node": "Send Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Result": {
+      "main": [
+        [
+          {
+            "node": "Save Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flag Result": {
+      "main": [
+        [
+          {
+            "node": "Save Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Europe/Berlin",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "active": false
+}
